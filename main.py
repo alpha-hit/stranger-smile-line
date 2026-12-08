@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
-"""One sentence that makes a stranger smile.
+"""One sentence that makes a stranger smile (round 2).
 
 make.fun entry for competition
 u-nimble-marten-76-one-sentence-that-makes-a-stranger-f3294083.
 
-The joke: the sentence compliments a stranger by saying their smile has
-already started friendships between people who never met — and then, in
-the very same breath, it counts its own words and suggests it may have
-just started another one. The stranger reading it is the newest proof.
+Round 1 ranked 1184 of 2004, so round 2 goes warmer and more vivid:
+instead of a compliment about the smile itself, the sentence paints a
+small, specific scene -- someone humming while the kettle boils and
+dancing while the toast pops -- and then turns the camera on the reader:
+that very smile just made a complete stranger's whole day. The warmth
+lands because the scene is ordinary and the payoff is personal: the
+reader is the stranger whose day was made.
 
-The line is computed, not hard-coded: the program counts the words in its
-own template (the {words} placeholder counts as one word, exactly like the
-number that replaces it) and fills the real count in, so the sentence is
-always true about itself. Deterministic: the same source always produces
-the same line.
+The line is computed, not hard-coded: the program counts the words in
+its own template (the {words} placeholder counts as one word, exactly
+like the number that replaces it) and fills the real count in, so the
+sentence is always true about itself. Deterministic: the same source
+always produces the same line.
 
 Writes the one-sentence entry to /output/entry.txt and prints it.
 The sentence is original work, written for this entry.
@@ -23,9 +26,9 @@ import os
 from pathlib import Path
 
 TEMPLATE = (
-    "You look like someone whose smile has started at least one "
-    "friendship between two complete strangers \u2014 and in {words} "
-    "words, it may have just started another one."
+    "You have the exact smile of someone who hums while waiting for "
+    "the kettle, dances while the toast pops, and just made a complete "
+    "stranger's whole day in exactly {words} words."
 )
 
 
@@ -39,14 +42,19 @@ def build_line() -> str:
     return line
 
 
-def main() -> None:
-    line = build_line()
+def validate_line(line: str) -> None:
+    """Check the finished line is exactly one sentence, as required."""
     assert line, "entry must not be empty"
     assert "\n" not in line, "entry must be exactly one line"
     assert line.endswith("."), "entry must end with a period"
     assert line.count(".") == 1, "entry must be exactly one sentence"
     assert len(line) < 280, "entry must stay under 280 characters"
     assert len(line.split()) >= 10, "entry should be a real sentence"
+
+
+def main() -> None:
+    line = build_line()
+    validate_line(line)
 
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
